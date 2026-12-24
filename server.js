@@ -28,6 +28,12 @@ app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 /* ----------------------------------------------------------------
+   Static — serve index.html (และไฟล์อื่นในโฟลเดอร์นี้) ที่ "/"
+   ป้องกัน "Cannot GET /" เมื่อเปิด http://localhost:3001/
+---------------------------------------------------------------- */
+app.use(express.static(__dirname));
+
+/* ----------------------------------------------------------------
    Discord.js client pool — cache client per token
 ---------------------------------------------------------------- */
 let cachedClient  = null;
@@ -194,10 +200,15 @@ process.on('SIGINT', () => {
   process.exit(0);
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🎄 Discord Proxy Server รันอยู่ที่ http://localhost:${PORT}`);
-  console.log('   ต้องติดตั้ง: npm install express cors discord.js');
-  console.log('   GET /api/voice-members?channelId=<id>  (Headers: x-bot-token, x-guild-id)');
-  console.log('   GET /api/guild-members                 (Headers: x-bot-token, x-guild-id)');
-  console.log('   GET /health\n');
-});
+if (process.env.VERCEL) {
+  // บน Vercel: ถูกใช้เป็น function ที่ "/" — ส่ง app ออกไปแทนการเปิด port
+  module.exports = app;
+} else {
+  app.listen(PORT, () => {
+    console.log(`\n🎄 Discord Proxy Server รันอยู่ที่ http://localhost:${PORT}`);
+    console.log('   ต้องติดตั้ง: npm install express cors discord.js');
+    console.log('   GET /api/voice-members?channelId=<id>  (Headers: x-bot-token, x-guild-id)');
+    console.log('   GET /api/guild-members                 (Headers: x-bot-token, x-guild-id)');
+    console.log('   GET /health\n');
+  });
+}
