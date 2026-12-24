@@ -56,6 +56,23 @@
 
 ---
 
+## ☁️ Deploy ไป Vercel
+
+โปรเจกต์นี้ deploy เป็นเว็บ static (`index.html`) + Serverless Functions (โฟลเดอร์ `api/`) ได้ทันที:
+
+1. Push โค้ดขึ้น GitHub repo นี้
+2. ที่ [vercel.com](https://vercel.com) → **Add New → Project** → เลือก repo `soydawchristmas`
+3. Framework Preset: **Other** (ไม่ต้องตั้ง Build Command / Output Directory — มี `vercel.json` กำหนดไว้แล้ว)
+4. กด **Deploy**
+
+หลัง deploy เสร็จ:
+- หน้าเว็บ: `https://<project>.vercel.app/`
+- ดึงรายชื่อ Discord: `https://<project>.vercel.app/api/voice-members?channelId=<id>` (Headers: `x-bot-token`, `x-guild-id`)
+
+หมายเหตุ: ฟังก์ชัน `api/` ใช้ Discord REST API โดยตรง (ไม่ต้องเปิด Privileged Intents ก็ดึง voice states ผ่าน REST ได้) ส่วน `server.js` จะยังใช้สำหรับรัน local เท่านั้น
+
+---
+
 ## 📁 โครงสร้างไฟล์
 
 ```

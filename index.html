@@ -2384,6 +2384,11 @@ function saveDiscordFields() {
 });
 
 // Fetch via local proxy (server.js)
+// API base: บน Vercel ใช้ same-origin (/api/*), เปิดไฟล์ตรง ๆ หรือ localhost ใช้ proxy ในเครื่อง
+const API_BASE = /^https?:$/.test(location.protocol) && !['localhost', '127.0.0.1'].includes(location.hostname)
+  ? ''
+  : 'http://localhost:3001';
+
 $('fetchDiscordBtn').addEventListener('click', async () => {
   saveDiscordFields();
   const { token, guildId, channelId } = state.discord;
@@ -2395,10 +2400,10 @@ $('fetchDiscordBtn').addEventListener('click', async () => {
   $('discordStatus').textContent = '⏳ กำลังดึงข้อมูล...';
   setDiscordDot('connecting');
   try {
-    const res = await fetch(`http://localhost:3001/api/voice-members?channelId=${channelId}`, {
+    const res = await fetch(`${API_BASE}/api/voice-members?channelId=${encodeURIComponent(channelId)}`, {
       headers: { 'x-bot-token': token, 'x-guild-id': guildId }
     });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) throw new Error((await res.json()).error || await res.text());
     const data = await res.json();
     const members = data.members || [];
     members.forEach(m => {
@@ -2431,10 +2436,10 @@ $('checkDiscordBtn').addEventListener('click', async () => {
   $('discordStatus').textContent = '⏳ กำลังตรวจสอบ...';
   setDiscordDot('connecting');
   try {
-    const res = await fetch(`http://localhost:3001/api/voice-members?channelId=${channelId}`, {
+    const res = await fetch(`${API_BASE}/api/voice-members?channelId=${encodeURIComponent(channelId)}`, {
       headers: { 'x-bot-token': token, 'x-guild-id': guildId }
     });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) throw new Error((await res.json()).error || await res.text());
     const data = await res.json();
     const rawMembers = data.members || [];
     // สร้าง Set ของทั้ง name และ userId เพื่อ match ได้ทั้งสองแบบ
@@ -2445,7 +2450,7 @@ $('checkDiscordBtn').addEventListener('click', async () => {
     });
     saveState();
     renderNameTags();
-    $('discordStatus').textContent = `✅ ตรวจสอบแล้ว: ${inRoom.size} คนอยู่ในห้อง`;
+    $('discordStatus').textContent = `✅ ตรวจสอบแล้ว: ${rawMembers.length} คนอยู่ในห้อง`;
     setDiscordDot('connected');
   } catch(e) {
     $('discordStatus').textContent = `❌ Error: ${e.message}`;
