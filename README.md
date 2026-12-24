@@ -21,7 +21,7 @@
 ## 🚀 วิธีใช้งาน
 
 ### เปิดแบบง่าย (ไม่ใช้ Discord)
-1. เปิดไฟล์ `index.html` ในเบราว์เซอร์ (Chrome/Edge แนะนำ)
+1. เปิดไฟล์ `public/index.html` ในเบราว์เซอร์ (Chrome/Edge แนะนำ)
 2. ไปที่แท็บ **⚙️ จัดการรางวัล** เพิ่มรางวัลตามต้องการ
 3. กด **บันทึก & สร้างต้นคริสต์มาสใหม่**
 4. กลับมาที่แท็บ **🌟 สอยดาว** แล้วเริ่มเล่นได้เลย!
@@ -33,7 +33,7 @@
    npm install
    node server.js
    ```
-3. เปิด `index.html` ในเบราว์เซอร์
+3. เปิด `public/index.html` ในเบราว์เซอร์ หรือเข้า `http://localhost:3001/`
 4. ไปที่แท็บ **🎰 กาชาปอง** → กรอก Discord Bot Token, Guild ID, Channel ID
 5. กด **📡 ดึงรายชื่อจาก Discord**
 
@@ -77,8 +77,9 @@
 
 ```
 สอยดาวคริสต์มาส/
-├── index.html      ← เว็บแอปหลัก (เปิดในเบราว์เซอร์ได้เลย)
-├── server.js       ← Discord Proxy Backend (Node.js/Express)
+├── public/         ← ไฟล์เว็บ static (index.html, tree.png) — ใช้เป็น Output Directory บน Vercel
+├── api/            ← Vercel Serverless Functions (Discord REST)
+├── server.js       ← Discord Proxy Backend สำหรับรัน local (Node.js/Express)
 ├── package.json    ← npm dependencies
 └── README.md       ← คู่มือนี้
 ```

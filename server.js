@@ -28,10 +28,11 @@ app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 /* ----------------------------------------------------------------
-   Static — serve index.html (และไฟล์อื่นในโฟลเดอร์นี้) ที่ "/"
+   Static — serve public/index.html ที่ "/"
    ป้องกัน "Cannot GET /" เมื่อเปิด http://localhost:3001/
 ---------------------------------------------------------------- */
-app.use(express.static(__dirname));
+const path = require('path');
+app.use(express.static(path.join(__dirname, 'public')));
 
 /* ----------------------------------------------------------------
    Discord.js client pool — cache client per token
