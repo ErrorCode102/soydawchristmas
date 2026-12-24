@@ -2,10 +2,8 @@
   "name": "xmas-lucky-star",
   "version": "1.0.0",
   "description": "สอยดาวคริสต์มาส & กาชาปองสุ่มรายชื่อ",
-  "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "proxy": "node server.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
